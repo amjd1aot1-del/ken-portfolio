@@ -2668,14 +2668,14 @@ export const AboutDrawer: React.FC<PersonalHomeProps> = ({ onGoToProjects }) => 
                 className="w-full max-w-[1320px] mx-auto px-4 sm:px-10 md:px-14 pt-4 sm:pt-6 pb-20 sm:pb-14 flex-1 flex flex-col justify-between"
               >
               {/* TOP / CENTER GIANT "CONTACT US" + TILTED CORAL OVERLAY CARD (`00:16 -> 00:17`) */}
-              <div className="relative flex-1 flex items-center justify-center my-auto py-16 sm:py-10">
+              <div className="relative z-10 flex-1 flex items-center justify-center my-auto py-16 sm:py-10">
                 {/* Giant Display Text (`00:16`) */}
                 <motion.div
                   initial={{ scale: 0.88, opacity: 0, y: 35 }}
                   animate={{ scale: 1, opacity: 1, y: 0 }}
                   transition={{ duration: 0.65, delay: 0.12, ease: ELASTIC_SMOOTH_EASE }}
                   dir="ltr"
-                  className="font-sans font-extrabold text-[14vw] sm:text-[13vw] xl:text-[168px] leading-none tracking-tight text-[#18181B] select-none text-center whitespace-nowrap"
+                  className="pointer-events-none font-sans font-extrabold text-[14vw] sm:text-[13vw] xl:text-[168px] leading-none tracking-tight text-[#18181B] select-none text-center whitespace-nowrap"
                 >
                   CONTACT US
                 </motion.div>
@@ -2722,7 +2722,7 @@ export const AboutDrawer: React.FC<PersonalHomeProps> = ({ onGoToProjects }) => 
               </div>
 
               {/* SOCIAL LINKS & DIRECT ACTIONS BAR */}
-              <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 pb-4">
+              <div className="relative z-30 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 pt-4 pb-4 pointer-events-auto">
                 <a
                   href="https://wa.me/967730015764"
                   target="_blank"
