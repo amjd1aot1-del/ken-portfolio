@@ -1,12 +1,13 @@
 import React, { useRef, useEffect } from 'react';
-import { PROJECTS } from '../data/projects';
+import { getProjects } from '../data/projects';
+import { useLanguage } from '../context/LanguageContext';
 
 // Preload all project cover & secondary images once in memory for zero-latency card switching
 let imagesPreloaded = false;
 function preloadProjectImages() {
   if (imagesPreloaded || typeof window === 'undefined') return;
   imagesPreloaded = true;
-  PROJECTS.forEach((p) => {
+  getProjects('ar').forEach((p) => {
     [p.coverImage, p.secondaryImage, p.detailImage].forEach((src) => {
       if (src) {
         const img = new Image();
@@ -39,7 +40,9 @@ export const ProjectArtwork: React.FC<ProjectArtworkProps> = React.memo(({
     preloadProjectImages();
   }, []);
 
-  const project = PROJECTS.find((p) => p.id === projectId) || PROJECTS[0];
+  const { lang } = useLanguage();
+  const projects = getProjects(lang);
+  const project = projects.find((p) => p.id === projectId) || projects[0];
   const filterClass = isGrayscale
     ? 'grayscale contrast-[1.04] brightness-[0.88]'
     : 'grayscale-0 contrast-100 brightness-100';

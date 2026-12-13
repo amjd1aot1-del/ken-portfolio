@@ -29,8 +29,10 @@ import {
   Cpu,
   ExternalLink,
   FileText,
+  Globe,
 } from 'lucide-react';
-import { PROJECTS } from '../data/projects';
+import { getProjects } from '../data/projects';
+import { useLanguage } from '../context/LanguageContext';
 import { HeroRocket, HeroClouds } from './HeroRocket';
 
 interface PersonalHomeProps {
@@ -173,7 +175,7 @@ const EXPERIENCE_STATIONS: ExperienceStation[] = [
     period: 'يوليو 2026 — الآن',
     roleSummary:
       'شريك في تأسيس شركة كولكون مع أنس التركي؛ طورت نظام كولكون (Colcon) للكول سنتر وجهزت المحرك الخلفي للعمل في السوق بنسبة 70%.',
-    imageUrl: '/images/projects/cocoon.jpg',
+    imageUrl: '/images/projects/cocoon.webp',
     avatarGrad: 'from-[#F28B8B] via-[#F7A8A8] to-[#94B48B]',
     accentColor: '#EA6E6E',
     nodes: [
@@ -213,7 +215,7 @@ const EXPERIENCE_STATIONS: ExperienceStation[] = [
     period: '2023 — حتى الآن',
     roleSummary:
       'العمل في التسويق والدعم الفني للنظام المحاسبي، استقطاب العملاء، والمشاركة التطبيقية في فهم وهيكلة الكود.',
-    imageUrl: '/images/projects/nuqta.jpg',
+    imageUrl: '/images/projects/nuqta.webp',
     avatarGrad: 'from-[#94B48B] via-[#7AA370] to-[#F28B8B]',
     accentColor: '#7AA370',
     nodes: [
@@ -253,7 +255,7 @@ const EXPERIENCE_STATIONS: ExperienceStation[] = [
     period: '2024 — 2025',
     roleSummary:
       'تحليل وتصميم وتطوير منصات جامعية متكاملة مثل Puna+ ونظام الأرشيف الوطني لمشاريع التخرج (سِجل).',
-    imageUrl: '/images/projects/puna.jpg',
+    imageUrl: '/images/projects/puna.webp',
     avatarGrad: 'from-[#F28B8B] via-[#E57373] to-[#94B48B]',
     accentColor: '#E57373',
     nodes: [
@@ -293,7 +295,7 @@ const EXPERIENCE_STATIONS: ExperienceStation[] = [
     period: 'الدراسة والتطبيق',
     roleSummary:
       'توظيف مفاهيم الأمن السيبراني وأمن المعلومات في تطوير تطبيقات موثوقة مثل تطبيق دَين (Deen) بالتوقيع الرقمي.',
-    imageUrl: '/images/projects/deen.jpg',
+    imageUrl: '/images/projects/deen.webp',
     avatarGrad: 'from-[#94B48B] via-[#A7C49E] to-[#E57373]',
     accentColor: '#689F77',
     nodes: [
@@ -333,7 +335,7 @@ const EXPERIENCE_STATIONS: ExperienceStation[] = [
     period: '2024 — 2026',
     roleSummary:
       'بناء لعبة KINGDOMS الاستراتيجية وتطوير الموقع الشخصي Ken Portfolio بتجربة سينمائية وحركة فيزيائية.',
-    imageUrl: '/images/projects/kingdoms.jpg',
+    imageUrl: '/images/projects/kingdoms.webp',
     avatarGrad: 'from-[#F7A8A8] via-[#EA6E6E] to-[#94B48B]',
     accentColor: '#EA6E6E',
     nodes: [
@@ -395,6 +397,99 @@ const CASE_CARD_SPRING = {
   mass: 0.92,
   restDelta: 0.0005,
 };
+
+const SKILLS_GRID_EN: SkillCardItem[] = [
+  { id: 'react', title: 'React & Next.js', tag: 'Frontend Architecture', hoverColor: '#5B9A68', description: 'Building fast, scalable web applications with clean state architecture.' },
+  { id: 'motion', title: 'Motion Physics', tag: 'Transitions & 60 FPS', hoverColor: '#E57373', description: 'Crafting shared element transitions and spring physics at 60 FPS.' },
+  { id: 'webgl', title: 'Three.js & WebGL', tag: '3D Experiences', hoverColor: '#4F46E5', description: 'Integrating interactive 3D scenes and shaders directly in the browser.' },
+  { id: 'uiux', title: 'UI / UX Design', tag: 'Experience Design', hoverColor: '#EA6E6E', description: 'Turning complex workflows into intuitive user journeys and clean interfaces.' },
+  { id: 'designsystems', title: 'Design Systems', tag: 'Component Libraries', hoverColor: '#689F77', description: 'Establishing unified component libraries, tokens, and typography systems.' },
+  { id: 'typescript', title: 'TypeScript', tag: 'Type-Safe Code', hoverColor: '#2563EB', description: 'Writing reliable, maintainable, strongly-typed production code.' },
+  { id: 'tailwind', title: 'Tailwind & CSS', tag: 'Responsive Layouts', hoverColor: '#0D9488', description: 'Building pixel-accurate, responsive layouts across all screen sizes.' },
+  { id: 'prototyping', title: 'Interactive Prototypes', tag: 'Live Prototyping', hoverColor: '#D97706', description: 'Validating ideas and motion interactions before production rollout.' },
+  { id: 'artdirection', title: 'Creative Direction', tag: 'Visual Identity', hoverColor: '#5E5044', description: 'Shaping cohesive visual identities balancing color, type, and contrast.' },
+  { id: 'performance', title: 'Web Performance', tag: 'Zero-Jank Speed', hoverColor: '#7C3AED', description: 'Optimizing asset delivery and GPU-composited rendering for instant loads.' },
+  { id: 'mobile', title: 'Mobile Experiences', tag: 'Touch-First UX', hoverColor: '#E11D48', description: 'Designing natural touch gestures and responsive mobile workflows.' },
+  { id: 'fullstack', title: 'Node & Cloud APIs', tag: 'Systems & Security', hoverColor: '#334155', description: 'Connecting interfaces with secure backends, sync engines, and APIs.' },
+];
+
+const EXPERIENCE_STATIONS_EN: ExperienceStation[] = [
+  {
+    id: 'exp-1',
+    title: 'Colcon',
+    authorOrOrg: 'Co-Founder & Developer · 2026 — Present',
+    period: 'July 2026 — Present',
+    roleSummary: 'Co-founded Colcon with Anas Alturki; engineered the Colcon Call Center system and backend core to 70% market readiness.',
+    imageUrl: '/images/projects/cocoon.webp',
+    avatarGrad: 'from-[#F28B8B] via-[#F7A8A8] to-[#94B48B]',
+    accentColor: '#EA6E6E',
+    nodes: [
+      { id: 'n1', icon: 'camp', title: 'Co-Founding', subtitle: 'Colcon Partnership', detail: 'Co-founded a specialized software company focused on call-center and custom enterprise systems.', elevationClass: 'md:translate-y-4' },
+      { id: 'n2', icon: 'peak', title: 'Colcon System', subtitle: 'Backend & AI Core', detail: 'Built the call-center backend engine with AI automated response and agent analytics.', elevationClass: 'md:-translate-y-3' },
+      { id: 'n3', icon: 'flag', title: '70% Market Ready', subtitle: 'Commercial Launch', detail: 'Prepared operational workflows and infrastructure to 70% readiness for market deployment.', elevationClass: 'md:translate-y-2' },
+    ],
+  },
+  {
+    id: 'exp-2',
+    title: 'Mazaya Systems',
+    authorOrOrg: 'Marketing & Tech Support · 2023 — Present',
+    period: '2023 — Present',
+    roleSummary: 'Client acquisition and technical support for commercial accounting software, plus hands-on learning in production code.',
+    imageUrl: '/images/projects/nuqta.webp',
+    avatarGrad: 'from-[#94B48B] via-[#7AA370] to-[#F28B8B]',
+    accentColor: '#7AA370',
+    nodes: [
+      { id: 'n1', icon: 'camp', title: 'Client Acquisition', subtitle: 'Accounting Suite', detail: 'Onboarded commercial businesses and matched their workflows with accounting solutions.', elevationClass: 'md:translate-y-4' },
+      { id: 'n2', icon: 'peak', title: 'Technical Support', subtitle: 'Mazaya · 2023 — Present', detail: 'Delivered front-line support and resolved daily operational issues for clients.', elevationClass: 'md:-translate-y-3' },
+      { id: 'n3', icon: 'flag', title: 'Code Exposure', subtitle: 'Production Learning', detail: 'Contributed minor code updates for learning and mastered real-world accounting structures.', elevationClass: 'md:translate-y-2' },
+    ],
+  },
+  {
+    id: 'exp-3',
+    title: 'EdTech Platforms',
+    authorOrOrg: 'Personal · Puna+ & Sijil',
+    period: '2024 — 2025',
+    roleSummary: 'Analyzed, designed, and built university-scale platforms including Puna+ LMS, Sijil Thesis Archive, and StudentHub AI.',
+    imageUrl: '/images/projects/puna.webp',
+    avatarGrad: 'from-[#F28B8B] via-[#E57373] to-[#94B48B]',
+    accentColor: '#E57373',
+    nodes: [
+      { id: 'n1', icon: 'camp', title: 'Puna+ LMS', subtitle: 'Higher Education', detail: 'Built a modern e-learning platform rivaling Moodle with custom UI/UX and extensions.', elevationClass: 'md:translate-y-4' },
+      { id: 'n2', icon: 'peak', title: 'Sijil Archive', subtitle: 'Multi-Institution', detail: 'National graduation project repository with search, file control, and approval flows.', elevationClass: 'md:-translate-y-3' },
+      { id: 'n3', icon: 'flag', title: 'StudentHub AI', subtitle: 'Gemini Assistant', detail: 'Academic task planner integrated with Gemini AI to assist students daily.', elevationClass: 'md:translate-y-2' },
+    ],
+  },
+  {
+    id: 'exp-4',
+    title: 'Cybersecurity & Apps',
+    authorOrOrg: 'Level 3 Student · InfoSec',
+    period: 'Academic & Applied',
+    roleSummary: 'Applying cybersecurity principles and digital signatures in real-world software like Deen and role-isolated platforms.',
+    imageUrl: '/images/projects/deen.webp',
+    avatarGrad: 'from-[#94B48B] via-[#A7C49E] to-[#E57373]',
+    accentColor: '#689F77',
+    nodes: [
+      { id: 'n1', icon: 'camp', title: 'Academic Focus', subtitle: 'Cybersecurity · Level 3', detail: 'Studying network security, cryptography, and secure application architecture.', elevationClass: 'md:translate-y-4' },
+      { id: 'n2', icon: 'peak', title: 'Deen App', subtitle: 'Digital Signatures', detail: 'Offline-first debt ledger verifying transactions with digital signatures and sync.', elevationClass: 'md:-translate-y-3' },
+      { id: 'n3', icon: 'flag', title: 'Web Hardening', subtitle: 'CSP & Access Control', detail: 'Enforcing strict CSP, HSTS, and role-based permissions across deployed apps.', elevationClass: 'md:translate-y-2' },
+    ],
+  },
+  {
+    id: 'exp-5',
+    title: 'Games & Interactive UI',
+    authorOrOrg: 'Personal · KINGDOMS & Ken',
+    period: '2024 — 2026',
+    roleSummary: 'Building KINGDOMS medieval strategy simulation, Nuqta POS, and the cinematic Ken Portfolio.',
+    imageUrl: '/images/projects/kingdoms.webp',
+    avatarGrad: 'from-[#F7A8A8] via-[#EA6E6E] to-[#94B48B]',
+    accentColor: '#EA6E6E',
+    nodes: [
+      { id: 'n1', icon: 'camp', title: 'KINGDOMS Sim', subtitle: 'Strategy & Economy', detail: 'Designed population jobs, resource economies, and faction diplomacy systems.', elevationClass: 'md:translate-y-4' },
+      { id: 'n2', icon: 'peak', title: 'Motion UI', subtitle: '60 FPS Engineering', detail: 'Crafted fluid React & TypeScript interfaces with GPU-composited animations.', elevationClass: 'md:-translate-y-3' },
+      { id: 'n3', icon: 'flag', title: 'Nuqta POS', subtitle: 'Retail & Inventory', detail: 'Built a unified Point-of-Sale system for fast checkout, stock, and invoicing.', elevationClass: 'md:translate-y-2' },
+    ],
+  },
+];
 
 const NAV_SECTIONS = [
   { id: 'hero', label: 'الرئيسية', en: 'Home' },
@@ -462,7 +557,7 @@ const WordLightUpHeading: React.FC<{
             delay: delayOffset + idx * stagger,
             ease: ELASTIC_SMOOTH_EASE,
           }}
-          className="inline-block ml-[0.26em] text-[#18181B] transform-gpu will-change-[transform,opacity]"
+          className="inline-block me-[0.26em] text-[#18181B] transform-gpu will-change-[transform,opacity]"
         >
           {w}
         </motion.span>
@@ -513,6 +608,12 @@ const KeyframeCounter: React.FC<{
 };
 
 export const AboutDrawer: React.FC<PersonalHomeProps> = ({ onGoToProjects }) => {
+  const { lang, toggleLang } = useLanguage();
+  const isEn = lang === 'en';
+  const projects = getProjects(lang);
+  const activeSkillsGrid = isEn ? SKILLS_GRID_EN : SKILLS_GRID;
+  const activeStations = isEn ? EXPERIENCE_STATIONS_EN : EXPERIENCE_STATIONS;
+
   // Active full-viewport section index (`0..5`) matching the 6 scenes in the video
   const [activeSection, setActiveSection] = useState<number>(0);
   const [slideDirection, setSlideDirection] = useState<1 | -1>(1);
@@ -592,6 +693,7 @@ export const AboutDrawer: React.FC<PersonalHomeProps> = ({ onGoToProjects }) => 
     message: '',
   });
   const [formSent, setFormSent] = useState(false);
+  const [isSending, setIsSending] = useState(false);
 
   // Mobile navigation menu & touch-friendly skill selection state
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -645,10 +747,10 @@ export const AboutDrawer: React.FC<PersonalHomeProps> = ({ onGoToProjects }) => 
     setExpandedSlot(null);
   }, []);
 
-  const totalStations = EXPERIENCE_STATIONS.length;
+  const totalStations = activeStations.length;
   const activeStationIdx =
     ((virtualIdx % totalStations) + totalStations) % totalStations;
-  const activeStation = EXPERIENCE_STATIONS[activeStationIdx];
+  const activeStation = activeStations[activeStationIdx];
 
   const expandedStationIdx =
     expandedSlot !== null
@@ -656,7 +758,7 @@ export const AboutDrawer: React.FC<PersonalHomeProps> = ({ onGoToProjects }) => 
       : null;
   const expandedStation =
     expandedStationIdx !== null
-      ? EXPERIENCE_STATIONS[expandedStationIdx]
+      ? activeStations[expandedStationIdx]
       : null;
 
   // Unified Section Transition across ALL sections (`0..5`):
@@ -950,11 +1052,11 @@ export const AboutDrawer: React.FC<PersonalHomeProps> = ({ onGoToProjects }) => 
   }
 
   const featuredCaseProject =
-    PROJECTS[casePreviewIdx % PROJECTS.length] || PROJECTS[0];
+    projects[casePreviewIdx % projects.length] || projects[0];
   const sideCaseProjects = [
-    PROJECTS[(casePreviewIdx + 1) % PROJECTS.length],
-    PROJECTS[(casePreviewIdx + 2) % PROJECTS.length],
-    PROJECTS[(casePreviewIdx + 3) % PROJECTS.length],
+    projects[(casePreviewIdx + 1) % projects.length],
+    projects[(casePreviewIdx + 2) % projects.length],
+    projects[(casePreviewIdx + 3) % projects.length],
   ];
 
   const progressPercent =
@@ -1085,7 +1187,11 @@ export const AboutDrawer: React.FC<PersonalHomeProps> = ({ onGoToProjects }) => 
             <Layers className="w-4 h-4" />
           </span>
           <span className="font-serif-display font-extrabold text-sm sm:text-base tracking-tight text-[#18181B]">
-            أمجد التركي <span className="hidden xs:inline">· Ken</span>
+            {isEn ? (
+              <>Amjad Alturki <span className="hidden xs:inline">· Ken</span></>
+            ) : (
+              <>أمجد التركي <span className="hidden xs:inline">· Ken</span></>
+            )}
           </span>
         </button>
 
@@ -1110,19 +1216,28 @@ export const AboutDrawer: React.FC<PersonalHomeProps> = ({ onGoToProjects }) => 
                     className="absolute inset-0 rounded-full bg-white/90 shadow-2xs -z-10"
                   />
                 )}
-                <span>{sec.label}</span>
+                <span>{isEn ? sec.en : sec.label}</span>
               </button>
             );
           })}
         </nav>
 
-        {/* Left Action Cluster (`Get Consultation` + Phone Circle + Projects Curtain Trigger + Mobile Menu) */}
+        {/* Left Action Cluster (`AR/EN` + `Get Consultation` + Projects Curtain Trigger + Mobile Menu) */}
         <div className="flex items-center gap-2 sm:gap-2.5">
+          <button
+            onClick={toggleLang}
+            aria-label={isEn ? 'Switch to Arabic' : 'التبديل للإنجليزية'}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 sm:py-2 rounded-full bg-white/90 hover:bg-white text-[11px] sm:text-xs font-extrabold text-[#18181B] border border-black/[0.06] shadow-2xs transition-all cursor-pointer"
+          >
+            <Globe className="w-3.5 h-3.5 text-[#EA6E6E]" />
+            <span>{isEn ? 'AR' : 'EN'}</span>
+          </button>
+
           <button
             onClick={() => goToSection(5)}
             className="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/90 hover:bg-white text-xs font-bold text-[#18181B] border border-black/[0.06] shadow-2xs transition-all cursor-pointer"
           >
-            <span>احجز استشارة</span>
+            <span>{isEn ? 'Contact' : 'احجز استشارة'}</span>
             <span className="w-6 h-6 rounded-full bg-[#18181B] text-white flex items-center justify-center">
               <Phone className="w-3 h-3" />
             </span>
@@ -1134,7 +1249,7 @@ export const AboutDrawer: React.FC<PersonalHomeProps> = ({ onGoToProjects }) => 
             onClick={onGoToProjects}
             className="group inline-flex items-center gap-1.5 sm:gap-2.5 px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full bg-[#18181B] hover:bg-[#EA6E6E] text-white text-[11px] sm:text-xs font-bold shadow-[0_10px_25px_rgba(24,24,27,0.16)] transition-all duration-300 cursor-pointer"
           >
-            <span>معرض المشاريع</span>
+            <span>{isEn ? 'Projects' : 'معرض المشاريع'}</span>
             <ArrowUpLeft className="w-3.5 h-3.5 transition-transform duration-300 group-hover:-translate-x-0.5 group-hover:-translate-y-0.5" />
           </button>
 
@@ -1183,7 +1298,7 @@ export const AboutDrawer: React.FC<PersonalHomeProps> = ({ onGoToProjects }) => 
                         : 'bg-[#F5F7F4] text-[#3A3F38] hover:bg-[#EAECE9]'
                     }`}
                   >
-                    <span>{sec.label}</span>
+                    <span>{isEn ? sec.en : sec.label}</span>
                     <span className="text-[10px] opacity-60 font-sans">
                       0{idx + 1}
                     </span>
@@ -1205,7 +1320,7 @@ export const AboutDrawer: React.FC<PersonalHomeProps> = ({ onGoToProjects }) => 
             <button
               key={sec.id}
               onClick={() => goToSection(idx)}
-              title={sec.label}
+              title={isEn ? sec.en : sec.label}
               className={`w-2 rounded-full transition-all duration-300 cursor-pointer ${
                 active
                   ? 'h-6 bg-[#EA6E6E]'
@@ -1286,12 +1401,19 @@ export const AboutDrawer: React.FC<PersonalHomeProps> = ({ onGoToProjects }) => 
                   transition={{ duration: 0.55, delay: 0.2, ease: ELASTIC_SMOOTH_EASE }}
                   className="text-[11px] sm:text-sm font-bold text-[#2F352E] tracking-wide mb-2.5 sm:mb-3.5 transform-gpu will-change-[transform,opacity]"
                 >
-                  أمجد التركي (Ken) · مطور واجهات، محلل نظم وطالب أمن سيبراني
+                  {isEn
+                    ? 'Amjad Alturki (Ken) · Developer, Systems Analyst & Cybersecurity Student'
+                    : 'أمجد التركي (Ken) · مطور واجهات، محلل نظم وطالب أمن سيبراني'}
                 </motion.div>
 
                 <h1 className="font-serif-display text-[28px] sm:text-6xl md:text-[66px] font-extrabold leading-[1.2] sm:leading-[1.15] tracking-tight mb-5 sm:mb-8">
                   <WordLightUpHeading
-                    text="أحوّل الأفكار المعقدة إلى أنظمة آمنة وتجارب رقمية تفاعلية!"
+                    key={`hero-h1-${lang}`}
+                    text={
+                      isEn
+                        ? 'Turning complex ideas into secure systems and interactive digital craft!'
+                        : 'أحوّل الأفكار المعقدة إلى أنظمة آمنة وتجارب رقمية تفاعلية!'
+                    }
                     delayOffset={0.28}
                     stagger={0.08}
                   />
@@ -1328,7 +1450,7 @@ export const AboutDrawer: React.FC<PersonalHomeProps> = ({ onGoToProjects }) => 
                       transition={{ duration: 0.5, delay: 0.62, ease: ELASTIC_SMOOTH_EASE }}
                       className="text-xs sm:text-sm font-bold pl-2.5 sm:pl-3 transform-gpu"
                     >
-                      استعرض المشاريع الحية
+                      {isEn ? 'Explore Live Projects' : 'استعرض المشاريع الحية'}
                     </motion.span>
                   </motion.button>
 
@@ -1361,7 +1483,7 @@ export const AboutDrawer: React.FC<PersonalHomeProps> = ({ onGoToProjects }) => 
                       transition={{ duration: 0.5, delay: 0.7, ease: ELASTIC_SMOOTH_EASE }}
                       className="text-xs sm:text-sm font-bold pl-2.5 sm:pl-3 transform-gpu"
                     >
-                      استكشف الإمكانيات ↓
+                      {isEn ? 'Discover Capabilities ↓' : 'استكشف الإمكانيات ↓'}
                     </motion.span>
                   </motion.button>
                 </div>
@@ -1428,9 +1550,19 @@ export const AboutDrawer: React.FC<PersonalHomeProps> = ({ onGoToProjects }) => 
                         08
                       </div>
                       <div className="text-xs font-bold text-[#6E736D] mt-1 leading-snug">
-                        مشاريع حقيقية ومنصات
-                        <br />
-                        من الفكرة إلى التنفيذ
+                        {isEn ? (
+                          <>
+                            Real software projects
+                            <br />
+                            from concept to execution
+                          </>
+                        ) : (
+                          <>
+                            مشاريع حقيقية ومنصات
+                            <br />
+                            من الفكرة إلى التنفيذ
+                          </>
+                        )}
                       </div>
                     </div>
 
@@ -1481,7 +1613,7 @@ export const AboutDrawer: React.FC<PersonalHomeProps> = ({ onGoToProjects }) => 
                     className="sm:col-span-1 lg:col-span-3 h-[225px] sm:h-[250px] rounded-[28px] sm:rounded-[32px] bg-[#9BB892] relative overflow-hidden p-6 flex flex-col justify-between cursor-pointer group shadow-[0_20px_50px_-20px_rgba(148,180,139,0.45)]"
                   >
                     <img
-                      src="/images/avatar.jpg"
+                      src="/images/avatar.webp"
                       alt="أمجد محمد التركي - Ken"
                       className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                     />
@@ -1492,7 +1624,7 @@ export const AboutDrawer: React.FC<PersonalHomeProps> = ({ onGoToProjects }) => 
                     </div>
 
                     <div className="relative z-10 text-white font-bold text-sm tracking-wide">
-                      أمجد التركي · Ken
+                      {isEn ? 'Amjad Alturki · Ken' : 'أمجد التركي · Ken'}
                     </div>
                   </motion.div>
 
@@ -1505,7 +1637,7 @@ export const AboutDrawer: React.FC<PersonalHomeProps> = ({ onGoToProjects }) => 
                   >
                     <div className="flex items-center justify-between px-1 sm:px-2 pt-1 sm:pt-2">
                       <h2 className="font-serif-display text-4xl sm:text-5xl md:text-6xl font-extrabold text-[#18181B] tracking-tight">
-                        لماذا أمجد؟
+                        {isEn ? 'Why Ken?' : 'لماذا أمجد؟'}
                       </h2>
 
                       {/* Spinning Circular Stamp Button (`00:05–00:07`) */}
@@ -1533,9 +1665,19 @@ export const AboutDrawer: React.FC<PersonalHomeProps> = ({ onGoToProjects }) => 
                         className="font-serif-display text-4xl sm:text-6xl font-extrabold tracking-tight"
                       />
                       <div className="text-right text-xs sm:text-sm font-bold text-white/95 leading-snug max-w-[165px]">
-                        سنوات خبرة عملية وأكاديمية
-                        <br />
-                        طالب مستوى 3 · أمن سيبراني
+                        {isEn ? (
+                          <>
+                            Years of applied &amp; academic
+                            <br />
+                            Cybersecurity Level 3
+                          </>
+                        ) : (
+                          <>
+                            سنوات خبرة عملية وأكاديمية
+                            <br />
+                            طالب مستوى 3 · أمن سيبراني
+                          </>
+                        )}
                       </div>
                     </div>
                   </motion.div>
@@ -1558,9 +1700,19 @@ export const AboutDrawer: React.FC<PersonalHomeProps> = ({ onGoToProjects }) => 
                       className="font-serif-display text-4xl sm:text-5xl font-extrabold tracking-tight mt-2 sm:mt-4"
                     />
                     <div className="text-xs font-bold text-white/95 leading-relaxed">
-                      تجهيز نظام كولكون للسوق
-                      <br />
-                      شركة كولكون · Colcon
+                      {isEn ? (
+                        <>
+                          Colcon system market ready
+                          <br />
+                          Colcon Partnership
+                        </>
+                      ) : (
+                        <>
+                          تجهيز نظام كولكون للسوق
+                          <br />
+                          شركة كولكون · Colcon
+                        </>
+                      )}
                     </div>
                   </motion.div>
 
@@ -1586,18 +1738,28 @@ export const AboutDrawer: React.FC<PersonalHomeProps> = ({ onGoToProjects }) => 
                     </div>
 
                     <div className="relative z-10 text-xs font-bold text-white/90 text-center">
-                      تحليل · تصميم · أمن معلومات
+                      {isEn ? 'Analysis · Design · InfoSec' : 'تحليل · تصميم · أمن معلومات'}
                     </div>
 
                     <div className="relative z-10 text-center font-serif-display text-lg font-extrabold leading-snug">
-                      واجهات متقنة وهندسة
-                      <br />
-                      أنظمة آمنة وموثوقة
+                      {isEn ? (
+                        <>
+                          Crafted UI &amp; reliable
+                          <br />
+                          secure system architecture
+                        </>
+                      ) : (
+                        <>
+                          واجهات متقنة وهندسة
+                          <br />
+                          أنظمة آمنة وموثوقة
+                        </>
+                      )}
                     </div>
 
                     <div className="relative z-10 flex justify-center">
                       <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white text-[#18181B] text-[11px] font-extrabold shadow-sm group-hover:scale-105 transition-transform">
-                        <span>محطات الخبرة</span>
+                        <span>{isEn ? 'Experience' : 'محطات الخبرة'}</span>
                         <ArrowUpLeft className="w-3.5 h-3.5" />
                       </span>
                     </div>
@@ -1615,7 +1777,9 @@ export const AboutDrawer: React.FC<PersonalHomeProps> = ({ onGoToProjects }) => 
                         Design · Analysis · Cybersecurity
                       </div>
                       <h3 className="font-serif-display text-xl sm:text-3xl font-extrabold text-[#18181B] leading-snug">
-                        الجمع بين فخامة الواجهات وتحليل النظم وأمن المعلومات
+                        {isEn
+                          ? 'Combining refined UI with systems analysis and cybersecurity'
+                          : 'الجمع بين فخامة الواجهات وتحليل النظم وأمن المعلومات'}
                       </h3>
                     </div>
 
@@ -1626,7 +1790,7 @@ export const AboutDrawer: React.FC<PersonalHomeProps> = ({ onGoToProjects }) => 
                       <div className="w-full h-full rounded-t-[24px] sm:rounded-t-[28px] bg-white p-4 text-right flex flex-col justify-between">
                         <div className="flex items-center justify-between">
                           <div className="font-serif-display font-extrabold text-sm sm:text-base text-[#18181B]">
-                            أهلاً، أنا أمجد (Ken) 👋
+                            {isEn ? 'Hi, I am Amjad (Ken) 👋' : 'أهلاً، أنا أمجد (Ken) 👋'}
                           </div>
                           <span className="w-8 h-8 rounded-full bg-[#F8B4B4] text-[#18181B] font-bold text-xs flex items-center justify-center">
                             K
@@ -1636,10 +1800,10 @@ export const AboutDrawer: React.FC<PersonalHomeProps> = ({ onGoToProjects }) => 
                         <div className="p-3 rounded-2xl bg-[#EEF3EC] flex items-center justify-between">
                           <div>
                             <div className="text-[10px] font-bold text-[#4E7D5B]">
-                              مسرح المشاريع التفاعلي
+                              {isEn ? 'Interactive Theater' : 'مسرح المشاريع التفاعلي'}
                             </div>
                             <div className="text-xs font-extrabold text-[#18181B]">
-                              08 مشاريع حقيقية
+                              {isEn ? '08 Real Projects' : '08 مشاريع حقيقية'}
                             </div>
                           </div>
                           <button
@@ -1693,11 +1857,16 @@ export const AboutDrawer: React.FC<PersonalHomeProps> = ({ onGoToProjects }) => 
               >
                 <div>
                   <div className="text-xs font-bold text-[#689F77] tracking-wider uppercase mb-1">
-                    محطات الخبرة العملية · Career Journey
+                    {isEn ? 'Career Journey · Experience' : 'محطات الخبرة العملية · Career Journey'}
                   </div>
                   <h2 className="font-serif-display text-3xl sm:text-5xl font-extrabold text-[#18181B] leading-tight">
                     <WordLightUpHeading
-                      text="محطات الخبرة: اكتشف مسيرتي المهنية"
+                      key={`exp-h2-${lang}`}
+                      text={
+                        isEn
+                          ? 'Milestones: Explore My Career Journey'
+                          : 'محطات الخبرة: اكتشف مسيرتي المهنية'
+                      }
                       delayOffset={0.15}
                       stagger={0.09}
                     />
@@ -1706,7 +1875,9 @@ export const AboutDrawer: React.FC<PersonalHomeProps> = ({ onGoToProjects }) => 
 
                 <div className="flex items-center gap-3">
                   <p className="hidden md:block text-xs font-medium text-[#6E736D] max-w-[260px] leading-relaxed">
-                    اسحب البطاقات يميناً ويساراً أو انقر على أي محطة لتوسيعها بانسيابية فائقة.
+                    {isEn
+                      ? 'Drag cards left or right, or click any milestone to expand smoothly.'
+                      : 'اسحب البطاقات يميناً ويساراً أو انقر على أي محطة لتوسيعها بانسيابية فائقة.'}
                   </p>
                   <button
                     data-exp-nav="true"
@@ -1767,7 +1938,7 @@ export const AboutDrawer: React.FC<PersonalHomeProps> = ({ onGoToProjects }) => 
                       const stationIndex =
                         ((slot % totalStations) + totalStations) %
                         totalStations;
-                      const station = EXPERIENCE_STATIONS[stationIndex];
+                      const station = activeStations[stationIndex];
 
                       const isExpanded = expandedSlot === slot;
                       const isAnyExpanded = expandedSlot !== null;
@@ -2116,7 +2287,7 @@ export const AboutDrawer: React.FC<PersonalHomeProps> = ({ onGoToProjects }) => 
                 </div>
 
                 <div className="flex items-center gap-2">
-                  {EXPERIENCE_STATIONS.map((st, i) => {
+                  {activeStations.map((st, i) => {
                     const active = i === activeStationIdx;
                     return (
                       <button
@@ -2179,7 +2350,7 @@ export const AboutDrawer: React.FC<PersonalHomeProps> = ({ onGoToProjects }) => 
                   transition={{ duration: 0.75, delay: 0.12, ease: ELASTIC_SMOOTH_EASE }}
                   className="hidden lg:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#FDE8E8] text-[#D9534F] text-xs font-extrabold shadow-xs absolute right-6 top-2"
                 >
-                  <span>3 سنوات خبرة عملية وأكاديمية</span>
+                  <span>{isEn ? '3+ years applied & academic' : '3 سنوات خبرة عملية وأكاديمية'}</span>
                 </motion.div>
 
                 <motion.div
@@ -2188,7 +2359,7 @@ export const AboutDrawer: React.FC<PersonalHomeProps> = ({ onGoToProjects }) => 
                   transition={{ duration: 0.75, delay: 0.18, ease: ELASTIC_SMOOTH_EASE }}
                   className="hidden lg:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#E8F2E6] text-[#4E7D5B] text-xs font-extrabold shadow-xs absolute left-8 top-2"
                 >
-                  <span>8 مشاريع حقيقية متنوعة</span>
+                  <span>{isEn ? '8 real-world projects' : '8 مشاريع حقيقية متنوعة'}</span>
                 </motion.div>
 
                 <motion.div
@@ -2197,7 +2368,7 @@ export const AboutDrawer: React.FC<PersonalHomeProps> = ({ onGoToProjects }) => 
                   transition={{ duration: 0.75, delay: 0.24, ease: ELASTIC_SMOOTH_EASE }}
                   className="hidden lg:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#FDE8E8] text-[#D9534F] text-xs font-extrabold shadow-xs absolute left-16 bottom-2"
                 >
-                  <span>طالب مستوى 3 · أمن سيبراني</span>
+                  <span>{isEn ? 'Level 3 · Cybersecurity' : 'طالب مستوى 3 · أمن سيبراني'}</span>
                 </motion.div>
 
                 <motion.div
@@ -2206,7 +2377,7 @@ export const AboutDrawer: React.FC<PersonalHomeProps> = ({ onGoToProjects }) => 
                   transition={{ duration: 0.75, delay: 0.28, ease: ELASTIC_SMOOTH_EASE }}
                   className="hidden lg:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#EEF3EC] text-[#18181B] text-xs font-extrabold shadow-xs absolute right-16 bottom-2"
                 >
-                  <span>شريك ومطور في شركة كولكون</span>
+                  <span>{isEn ? 'Co-Founder & Dev at Colcon' : 'شريك ومطور في شركة كولكون'}</span>
                 </motion.div>
 
                 <motion.h2
@@ -2215,19 +2386,19 @@ export const AboutDrawer: React.FC<PersonalHomeProps> = ({ onGoToProjects }) => 
                   transition={{ duration: 0.6, delay: 0.15, ease: ELASTIC_SMOOTH_EASE }}
                   className="font-serif-display text-3xl sm:text-6xl font-extrabold text-[#18181B] tracking-tight mb-3 sm:mb-5"
                 >
-                  المهارات والأدوات
+                  {isEn ? 'Skills & Stack' : 'المهارات والأدوات'}
                 </motion.h2>
 
                 {/* Mobile & Tablet Compact Floating Badges Row */}
                 <div className="flex lg:hidden flex-wrap items-center justify-center gap-1.5 mb-3.5">
                   <span className="px-3 py-1 rounded-full bg-[#FDE8E8] text-[#D9534F] text-[10px] font-extrabold">
-                    3 سنوات خبرة
+                    {isEn ? '3+ yrs experience' : '3 سنوات خبرة'}
                   </span>
                   <span className="px-3 py-1 rounded-full bg-[#E8F2E6] text-[#4E7D5B] text-[10px] font-extrabold">
-                    8 مشاريع حقيقية
+                    {isEn ? '8 real projects' : '8 مشاريع حقيقية'}
                   </span>
                   <span className="px-3 py-1 rounded-full bg-[#EEF3EC] text-[#18181B] text-[10px] font-extrabold">
-                    أمن سيبراني · مستوى 3
+                    {isEn ? 'Cybersecurity · L3' : 'أمن سيبراني · مستوى 3'}
                   </span>
                 </div>
 
@@ -2245,7 +2416,7 @@ export const AboutDrawer: React.FC<PersonalHomeProps> = ({ onGoToProjects }) => 
                     className="h-10 sm:h-11 px-4 sm:px-5 rounded-full bg-[#18181B] hover:bg-[#EA6E6E] text-white text-xs font-bold flex items-center gap-2 sm:gap-2.5 shadow-md overflow-hidden whitespace-nowrap transition-colors cursor-pointer transform-gpu will-change-[transform,opacity]"
                   >
                     <Sparkles className="w-3.5 h-3.5 shrink-0" />
-                    <span>تطبيق عملي في المشاريع</span>
+                    <span>{isEn ? 'See in Action' : 'تطبيق عملي في المشاريع'}</span>
                   </motion.button>
 
                   <motion.button
@@ -2260,14 +2431,14 @@ export const AboutDrawer: React.FC<PersonalHomeProps> = ({ onGoToProjects }) => 
                     className="h-10 sm:h-11 px-4 sm:px-5 rounded-full bg-[#EEF3EC] hover:bg-[#E1EBE0] text-[#18181B] text-xs font-bold flex items-center gap-2 overflow-hidden whitespace-nowrap transition-colors cursor-pointer transform-gpu will-change-[transform,opacity]"
                   >
                     <Cpu className="w-3.5 h-3.5 text-[#4E7D5B] shrink-0" />
-                    <span>استكشف دراسات الحالة</span>
+                    <span>{isEn ? 'Explore Case Studies' : 'استكشف دراسات الحالة'}</span>
                   </motion.button>
                 </div>
               </div>
 
               {/* ALL 12 USER SKILLS & TOOLS CARDS (Staggered Pop-In with Elastic Bounce + Touch Tap Support) */}
               <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 my-auto">
-                {SKILLS_GRID.map((skill, idx) => {
+                {activeSkillsGrid.map((skill, idx) => {
                   const isSkillActive = activeSkillId === skill.id;
                   return (
                     <motion.div
@@ -2382,7 +2553,12 @@ export const AboutDrawer: React.FC<PersonalHomeProps> = ({ onGoToProjects }) => 
               >
                 <h2 className="font-serif-display text-3xl sm:text-6xl font-extrabold text-[#18181B] tracking-tight">
                   <WordLightUpHeading
-                    text="استكشف دراسات الحالة والمشاريع"
+                    key={`cases-h2-${lang}`}
+                    text={
+                      isEn
+                        ? 'Explore Case Studies & Projects'
+                        : 'استكشف دراسات الحالة والمشاريع'
+                    }
                     delayOffset={0.12}
                     stagger={0.09}
                   />
@@ -2393,7 +2569,7 @@ export const AboutDrawer: React.FC<PersonalHomeProps> = ({ onGoToProjects }) => 
                   className="inline-flex items-center gap-2 sm:gap-2.5 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-[#EEF3EC] hover:bg-[#18181B] text-[#18181B] hover:text-white text-xs font-bold transition-colors cursor-pointer shadow-2xs"
                 >
                   <ArrowUpLeft className="w-4 h-4 text-[#4E7D5B]" />
-                  <span>فتح المسرح التفاعلي الكامل</span>
+                  <span>{isEn ? 'Open Interactive Theater' : 'فتح المسرح التفاعلي الكامل'}</span>
                 </button>
               </motion.div>
 
@@ -2550,7 +2726,7 @@ export const AboutDrawer: React.FC<PersonalHomeProps> = ({ onGoToProjects }) => 
                               onClick={() => {
                                 setCaseSlideDir(1);
                                 setCasePreviewIdx(
-                                  (casePreviewIdx + idx + 1) % PROJECTS.length
+                                  (casePreviewIdx + idx + 1) % projects.length
                                 );
                               }}
                               style={{ background: cardStyles.bg }}
@@ -2614,7 +2790,7 @@ export const AboutDrawer: React.FC<PersonalHomeProps> = ({ onGoToProjects }) => 
                           setCaseSlideDir(-1);
                           setCasePreviewIdx(
                             (prev) =>
-                              (prev - 1 + PROJECTS.length) % PROJECTS.length
+                              (prev - 1 + projects.length) % projects.length
                           );
                         }}
                         aria-label="المشروع السابق"
@@ -2626,7 +2802,7 @@ export const AboutDrawer: React.FC<PersonalHomeProps> = ({ onGoToProjects }) => 
                         onClick={() => {
                           setCaseSlideDir(1);
                           setCasePreviewIdx(
-                            (prev) => (prev + 1) % PROJECTS.length
+                            (prev) => (prev + 1) % projects.length
                           );
                         }}
                         aria-label="المشروع التالي"
@@ -2729,7 +2905,7 @@ export const AboutDrawer: React.FC<PersonalHomeProps> = ({ onGoToProjects }) => 
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#EEF3EC] hover:bg-[#18181B] text-[#18181B] hover:text-white text-xs font-bold transition-colors"
                 >
-                  <span>واتساب مباشر</span>
+                  <span>{isEn ? 'WhatsApp' : 'واتساب مباشر'}</span>
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
                 <a
@@ -2766,7 +2942,7 @@ export const AboutDrawer: React.FC<PersonalHomeProps> = ({ onGoToProjects }) => 
                   className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#18181B] hover:bg-[#EA6E6E] text-white text-xs font-bold shadow-xs transition-colors"
                 >
                   <FileText className="w-3.5 h-3.5" />
-                  <span>السيرة الذاتية · CV</span>
+                  <span>{isEn ? 'Resume · CV' : 'السيرة الذاتية · CV'}</span>
                 </a>
               </div>
 
@@ -2781,30 +2957,39 @@ export const AboutDrawer: React.FC<PersonalHomeProps> = ({ onGoToProjects }) => 
                 }}
                 onSubmit={async (e) => {
                   e.preventDefault();
-                  const web3Key = (import.meta as unknown as { env?: Record<string, string> }).env?.VITE_WEB3FORMS_KEY;
-                  if (web3Key) {
-                    try {
-                      const res = await fetch('https://api.web3forms.com/submit', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({
-                          access_key: web3Key,
-                          name: contactForm.name,
-                          email: contactForm.email,
-                          subject: contactForm.subject || 'رسالة من موقع Ken Portfolio',
-                          message: contactForm.message,
-                        }),
-                      });
-                      if (res.ok) {
-                        setFormSent(true);
-                        setContactForm({ name: '', email: '', subject: '', message: '' });
-                        setTimeout(() => setFormSent(false), 3500);
-                        return;
-                      }
-                    } catch {
-                      // Fallback to mailto below if offline
+                  if (isSending) return;
+                  setIsSending(true);
+                  const web3Key =
+                    (import.meta as unknown as { env?: Record<string, string> }).env
+                      ?.VITE_WEB3FORMS_KEY || '2080376e-f548-4447-a509-b876b2ff85c6';
+                  try {
+                    const res = await fetch('https://api.web3forms.com/submit', {
+                      method: 'POST',
+                      headers: {
+                        'Content-Type': 'application/json',
+                        Accept: 'application/json',
+                      },
+                      body: JSON.stringify({
+                        access_key: web3Key,
+                        from_name: 'Ken Portfolio Contact',
+                        name: contactForm.name,
+                        email: contactForm.email,
+                        subject: contactForm.subject || 'رسالة جديدة من Ken Portfolio',
+                        message: contactForm.message,
+                      }),
+                    });
+                    const data = await res.json();
+                    if (res.ok && data.success) {
+                      setFormSent(true);
+                      setContactForm({ name: '', email: '', subject: '', message: '' });
+                      setIsSending(false);
+                      setTimeout(() => setFormSent(false), 4000);
+                      return;
                     }
+                  } catch {
+                    // Fallback to mailto below if offline
                   }
+                  setIsSending(false);
                   setFormSent(true);
                   window.location.href = `mailto:amjd1aot1@gmail.com?subject=${encodeURIComponent(
                     contactForm.subject || 'مشروع جديد'
@@ -2820,7 +3005,8 @@ export const AboutDrawer: React.FC<PersonalHomeProps> = ({ onGoToProjects }) => 
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
                     <input
                       type="text"
-                      placeholder="الاسم · Name"
+                      required
+                      placeholder={isEn ? 'Your Name' : 'الاسم · Name'}
                       value={contactForm.name}
                       onChange={(e) =>
                         setContactForm((p) => ({ ...p, name: e.target.value }))
@@ -2829,7 +3015,8 @@ export const AboutDrawer: React.FC<PersonalHomeProps> = ({ onGoToProjects }) => 
                     />
                     <input
                       type="email"
-                      placeholder="البريد الإلكتروني · E-mail"
+                      required
+                      placeholder={isEn ? 'Email Address' : 'البريد الإلكتروني · E-mail'}
                       value={contactForm.email}
                       onChange={(e) =>
                         setContactForm((p) => ({ ...p, email: e.target.value }))
@@ -2838,7 +3025,7 @@ export const AboutDrawer: React.FC<PersonalHomeProps> = ({ onGoToProjects }) => 
                     />
                     <input
                       type="text"
-                      placeholder="الموضوع · Subject"
+                      placeholder={isEn ? 'Subject' : 'الموضوع · Subject'}
                       value={contactForm.subject}
                       onChange={(e) =>
                         setContactForm((p) => ({
@@ -2852,7 +3039,8 @@ export const AboutDrawer: React.FC<PersonalHomeProps> = ({ onGoToProjects }) => 
 
                   <textarea
                     rows={3}
-                    placeholder="رسالتك أو تفاصيل المشروع · Message"
+                    required
+                    placeholder={isEn ? 'Project details or message...' : 'رسالتك أو تفاصيل المشروع · Message'}
                     value={contactForm.message}
                     onChange={(e) =>
                       setContactForm((p) => ({ ...p, message: e.target.value }))
@@ -2864,11 +3052,12 @@ export const AboutDrawer: React.FC<PersonalHomeProps> = ({ onGoToProjects }) => 
                 {/* Tall Coral-Pink Gradient Send Square Card (`00:17`) */}
                 <button
                   type="submit"
+                  disabled={isSending}
                   style={{
                     background:
                       'linear-gradient(145deg, #FAD0C4 0%, #F59A9A 52%, #EA6E6E 100%)',
                   }}
-                  className="lg:col-span-3 min-h-[78px] sm:min-h-[120px] lg:min-h-full rounded-[22px] sm:rounded-[28px] text-white flex sm:flex-col items-center justify-center gap-3 shadow-[0_20px_45px_-15px_rgba(234,110,110,0.45)] hover:scale-[1.02] transition-transform cursor-pointer group"
+                  className="lg:col-span-3 min-h-[78px] sm:min-h-[120px] lg:min-h-full rounded-[22px] sm:rounded-[28px] text-white flex sm:flex-col items-center justify-center gap-3 shadow-[0_20px_45px_-15px_rgba(234,110,110,0.45)] hover:scale-[1.02] disabled:opacity-75 transition-transform cursor-pointer group"
                 >
                   <span className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl border border-white/40 bg-white/15 flex items-center justify-center group-hover:scale-110 transition-transform">
                     {formSent ? (
@@ -2878,7 +3067,17 @@ export const AboutDrawer: React.FC<PersonalHomeProps> = ({ onGoToProjects }) => 
                     )}
                   </span>
                   <span className="font-serif-display font-bold text-sm sm:text-base tracking-wide">
-                    {formSent ? 'تم الإرسال ✓' : 'إرسال · Send'}
+                    {isSending
+                      ? isEn
+                        ? 'Sending...'
+                        : 'جاري الإرسال...'
+                      : formSent
+                      ? isEn
+                        ? 'Sent ✓'
+                        : 'تم الإرسال ✓'
+                      : isEn
+                      ? 'Send Message'
+                      : 'إرسال · Send'}
                   </span>
                 </button>
               </motion.form>

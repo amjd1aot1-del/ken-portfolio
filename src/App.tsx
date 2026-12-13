@@ -8,12 +8,13 @@ import {
   useAnimationFrame,
   MotionValue,
 } from 'motion/react';
-import { ArrowLeft, ArrowRight, ArrowDown } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowDown, Globe } from 'lucide-react';
 import {
-  PROJECTS,
+  getProjects,
   ROBIN_EASE,
   WIPE_EASE,
 } from './data/projects';
+import { useLanguage } from './context/LanguageContext';
 import { ProjectArtwork } from './components/ProjectArtwork';
 import { MagneticCursor } from './components/MagneticCursor';
 import { AboutDrawer } from './components/AboutDrawer';
@@ -325,6 +326,10 @@ const ProjectStreamCard: React.FC<ProjectStreamCardProps> = React.memo(({
 });
 
 export default function App() {
+  const { lang, toggleLang } = useLanguage();
+  const isEn = lang === 'en';
+  const projects = getProjects(lang);
+
   const [isProjectsOpen, setIsProjectsOpen] = useState<boolean>(false);
   // Unbounded virtual index so transitioning between Project 01 and Project 08 is 100% seamless with zero jump
   const [virtualProjectIdx, setVirtualProjectIdx] = useState<number>(0);
@@ -388,15 +393,15 @@ export default function App() {
   const caseStudyBodyRef = useRef<HTMLElement>(null);
   const nextProjectStageRef = useRef<HTMLDivElement>(null);
 
-  const totalProjects = PROJECTS.length;
+  const totalProjects = projects.length;
   const activeIndex =
     ((virtualProjectIdx % totalProjects) + totalProjects) % totalProjects;
-  const activeProject = PROJECTS[activeIndex] || PROJECTS[0];
+  const activeProject = projects[activeIndex] || projects[0];
   const nextIndex = (activeIndex + 1) % totalProjects;
-  const nextProject = PROJECTS[nextIndex];
+  const nextProject = projects[nextIndex];
   const handoffDisplayProject =
     lockedHandoffIdx !== null
-      ? PROJECTS[lockedHandoffIdx] || nextProject
+      ? projects[lockedHandoffIdx] || nextProject
       : nextProject;
 
   // Whether the top Hero Stage has its #DFDFDF curtain settled and card un-skewed
@@ -1316,7 +1321,7 @@ export default function App() {
               }}
               className="fixed top-0 inset-x-0 z-40 flex items-center justify-between px-5 sm:px-8 md:px-16 py-5 sm:py-8 transition-colors duration-500 pointer-events-none"
             >
-              <div className="pointer-events-auto">
+              <div className="pointer-events-auto flex items-center gap-3">
                 <AnimatePresence mode="wait">
                   {isCaseStudyOpen ? (
                     <motion.button
@@ -1329,7 +1334,7 @@ export default function App() {
                       className="group inline-flex items-center gap-2.5 sm:gap-3 py-1.5 text-xs font-extrabold tracking-widest uppercase text-[#181818] cursor-pointer"
                     >
                       <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1.5" />
-                      <span>العودة للمشاريع</span>
+                      <span>{isEn ? 'Back to Projects' : 'العودة للمشاريع'}</span>
                     </motion.button>
                   ) : (
                     <motion.button
@@ -1342,10 +1347,17 @@ export default function App() {
                       className="group inline-flex items-center gap-2.5 sm:gap-3 py-1.5 text-xs font-extrabold tracking-widest uppercase cursor-pointer"
                     >
                       <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1.5" />
-                      <span>العودة للرئيسية</span>
+                      <span>{isEn ? 'Back to Home' : 'العودة للرئيسية'}</span>
                     </motion.button>
                   )}
                 </AnimatePresence>
+                <button
+                  onClick={toggleLang}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-black/[0.08] text-xs font-extrabold cursor-pointer"
+                >
+                  <Globe className="w-3.5 h-3.5" />
+                  <span>{isEn ? 'AR' : 'EN'}</span>
+                </button>
               </div>
             </motion.header>
 
@@ -1574,7 +1586,7 @@ export default function App() {
                             className="group inline-flex flex-col items-center sm:items-start gap-2 text-xs font-extrabold tracking-widest uppercase cursor-pointer"
                           >
                             <span className="inline-flex items-center gap-3">
-                              <span>استعرض المشروع</span>
+                              <span>{isEn ? 'View Case Study' : 'استعرض المشروع'}</span>
                               <ArrowLeft className="w-3.5 h-3.5 transition-transform duration-300 group-hover:-translate-x-1.5" />
                             </span>
                             <span
@@ -1662,7 +1674,7 @@ export default function App() {
                         const projIdx =
                           ((slot % totalProjects) + totalProjects) %
                           totalProjects;
-                        const project = PROJECTS[projIdx];
+                        const project = projects[projIdx];
                         const isActive = slot === virtualProjectIdx;
 
                         return (
@@ -1789,7 +1801,7 @@ export default function App() {
                           className="mb-24"
                         >
                           <div className="text-xs font-extrabold tracking-widest uppercase text-[#7A7D85] mb-4">
-                            عن المشروع · ABOUT THE PROJECT
+                            {isEn ? 'ABOUT THE PROJECT' : 'عن المشروع · ABOUT THE PROJECT'}
                           </div>
                           <h2
                             className="font-serif-display text-3xl sm:text-5xl md:text-[54px] font-extrabold text-[#181818] leading-[1.2] mb-14 max-w-[780px]"
@@ -1807,7 +1819,7 @@ export default function App() {
                             <div className="md:col-span-4 space-y-7 bg-[#F8F8FA] p-7 border border-[#ECECEF]">
                               <div>
                                 <div className="text-xs font-extrabold tracking-wider uppercase text-[#181818] mb-3">
-                                  الدور والمهام · ROLE
+                                  {isEn ? 'ROLE' : 'الدور والمهام · ROLE'}
                                 </div>
                                 <ul className="space-y-2 text-sm text-[#4A4D55]">
                                   {activeProject.roleList.map((item, i) => (
@@ -1830,7 +1842,7 @@ export default function App() {
 
                               <div className="pt-5 border-t border-[#E4E4E8]">
                                 <div className="text-xs font-extrabold tracking-wider uppercase text-[#181818] mb-1.5">
-                                  الفترة الزمنية · DATE
+                                  {isEn ? 'DATE' : 'الفترة الزمنية · DATE'}
                                 </div>
                                 <div className="text-sm text-[#4A4D55]">
                                   {activeProject.year}
@@ -1839,7 +1851,7 @@ export default function App() {
 
                               <div className="pt-5 border-t border-[#E4E4E8]">
                                 <div className="text-xs font-extrabold tracking-wider uppercase text-[#181818] mb-1.5">
-                                  العميل · CLIENT
+                                  {isEn ? 'CLIENT' : 'العميل · CLIENT'}
                                 </div>
                                 <div className="text-sm text-[#4A4D55]">
                                   {activeProject.client}
@@ -1848,7 +1860,7 @@ export default function App() {
 
                               <div className="pt-5 border-t border-[#E4E4E8]">
                                 <div className="text-xs font-extrabold tracking-wider uppercase text-[#181818] mb-1.5">
-                                  الحالة · STATUS
+                                  {isEn ? 'STATUS' : 'الحالة · STATUS'}
                                 </div>
                                 <div className="text-sm font-semibold text-[#181818]">
                                   {activeProject.status}
@@ -1857,7 +1869,7 @@ export default function App() {
 
                               <div className="pt-5 border-t border-[#E4E4E8]">
                                 <div className="text-xs font-extrabold tracking-wider uppercase text-[#181818] mb-2.5">
-                                  التقنيات · TECH STACK
+                                  {isEn ? 'TECH STACK' : 'التقنيات · TECH STACK'}
                                 </div>
                                 <div className="flex flex-wrap gap-1.5">
                                   {activeProject.techStack.map((tech, idx) => (
@@ -2043,7 +2055,9 @@ export default function App() {
                               onClick={triggerNextProjectHandoff}
                               className="text-xs font-medium tracking-wide text-white/70 hover:text-white transition-colors cursor-pointer"
                             >
-                              استمر بالتمرير أو انقر للانتقال إلى المشروع التالي
+                              {isEn
+                                ? 'Keep scrolling or click to continue to the next project'
+                                : 'استمر بالتمرير أو انقر للانتقال إلى المشروع التالي'}
                             </button>
                           </div>
                         </motion.div>
@@ -2167,7 +2181,7 @@ export default function App() {
               }`}
             >
               <div className="flex flex-row sm:flex-col items-center sm:items-start gap-3 sm:gap-2.5">
-                {PROJECTS.map((proj, idx) => {
+                {projects.map((proj, idx) => {
                   const isCurrent = idx === activeIndex;
                   const staggerDelay = idx * 0.032;
 
