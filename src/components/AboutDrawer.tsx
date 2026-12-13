@@ -172,7 +172,7 @@ const EXPERIENCE_STATIONS: ExperienceStation[] = [
     authorOrOrg: 'شريك ومطور نظام · 2026 — الآن',
     period: 'يوليو 2026 — الآن',
     roleSummary:
-      'شريك في تأسيس شركة كولكون مع أنس التركي؛ طورت نظام كوكون (Cocoon) للكول سنتر وجهزت المحرك الخلفي للعمل في السوق بنسبة 70%.',
+      'شريك في تأسيس شركة كولكون مع أنس التركي؛ طورت نظام كولكون (Colcon) للكول سنتر وجهزت المحرك الخلفي للعمل في السوق بنسبة 70%.',
     imageUrl: '/images/projects/cocoon.jpg',
     avatarGrad: 'from-[#F28B8B] via-[#F7A8A8] to-[#94B48B]',
     accentColor: '#EA6E6E',
@@ -189,7 +189,7 @@ const EXPERIENCE_STATIONS: ExperienceStation[] = [
       {
         id: 'n2',
         icon: 'peak',
-        title: 'تطوير نظام Cocoon',
+        title: 'تطوير نظام Colcon',
         subtitle: 'المحرك الخلفي والرد الآلي',
         detail:
           'بناء المحرك الخلفي لنظام الكول سنتر ودمج الرد الآلي بالذكاء الاصطناعي وإدارة الأداء.',
@@ -1558,7 +1558,7 @@ export const AboutDrawer: React.FC<PersonalHomeProps> = ({ onGoToProjects }) => 
                       className="font-serif-display text-4xl sm:text-5xl font-extrabold tracking-tight mt-2 sm:mt-4"
                     />
                     <div className="text-xs font-bold text-white/95 leading-relaxed">
-                      تجهيز نظام كوكون للسوق
+                      تجهيز نظام كولكون للسوق
                       <br />
                       شركة كولكون · Colcon
                     </div>

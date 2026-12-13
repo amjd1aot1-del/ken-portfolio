@@ -610,8 +610,8 @@ export const PROJECTS: PortfolioProject[] = [
   {
     id: 'cocoon',
     index: '07',
-    title: 'Cocoon',
-    subtitleTag: 'COCOON · نظام كول سنتر وذكاء اصطناعي',
+    title: 'Colcon',
+    subtitleTag: 'COLCON · نظام كول سنتر وذكاء اصطناعي',
     description:
       'نظام متكامل لإدارة مراكز الاتصال وخدمة العملاء، ينظم المكالمات ويتابع الأداء ويوفر رداً آلياً ذكياً بالذكاء الاصطناعي — من تطوير شركة كولكون (Colcon).',
     category: 'نظام مؤسسي وذكاء اصطناعي',
@@ -630,7 +630,7 @@ export const PROJECTS: PortfolioProject[] = [
     detailImage: '/images/projects/cocoon.jpg',
     caseStudyHeadline: 'تطوير المحرك الخلفي ونظام الكول سنتر الذكي لشركة كولكون (Colcon)',
     caseStudyIntro:
-      'في إطار شراكتي في شركة «كولكون Colcon» مع أنس التركي، توليت تطوير نظام «Cocoon (كوكون)» لإدارة مراكز الاتصال وخدمة العملاء، بهدف تنظيم تدفق المكالمات ورفع كفاءة فرق الدعم.',
+      'في إطار شراكتي في شركة «كولكون Colcon» مع أنس التركي، توليت تطوير نظام «Colcon (كولكون)» لإدارة مراكز الاتصال وخدمة العملاء، بهدف تنظيم تدفق المكالمات ورفع كفاءة فرق الدعم.',
     caseStudySubIntro:
       'شمل عملي بناء وتجهيز المحرك الخلفي (Backend Engine)، دمج قدرات الرد الآلي بالذكاء الاصطناعي، وإعداد النظام وتجهيزه للانطلاق في السوق بنسبة إنجاز بلغت 70%.',
     role: 'شريك ومطور النظام والمحرك الخلفي',
@@ -684,7 +684,7 @@ export const PROJECTS: PortfolioProject[] = [
         ],
         layout: 'full-bleed',
         stageBg: '#F4EBE6',
-        caption: 'واجهة نظام كوكون (Cocoon) لإدارة مراكز الاتصال.',
+        caption: 'واجهة نظام كولكون (Colcon) لإدارة مراكز الاتصال.',
       },
       {
         kicker: 'الرد الآلي بالذكاء الاصطناعي · AI AUTOMATION',
@@ -694,7 +694,7 @@ export const PROJECTS: PortfolioProject[] = [
         ],
         layout: 'three-phones',
         stageBg: '#8C4A3E',
-        caption: 'مزايا التتبع والرد الآلي وتقارير الأداء في نظام Cocoon.',
+        caption: 'مزايا التتبع والرد الآلي وتقارير الأداء في نظام Colcon.',
       },
     ],
   },
