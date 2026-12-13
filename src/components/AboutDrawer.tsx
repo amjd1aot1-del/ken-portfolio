@@ -694,6 +694,7 @@ export const AboutDrawer: React.FC<PersonalHomeProps> = ({ onGoToProjects }) => 
   });
   const [formSent, setFormSent] = useState(false);
   const [isSending, setIsSending] = useState(false);
+  const [formError, setFormError] = useState<string | null>(null);
 
   // Mobile navigation menu & touch-friendly skill selection state
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -2959,24 +2960,25 @@ export const AboutDrawer: React.FC<PersonalHomeProps> = ({ onGoToProjects }) => 
                   e.preventDefault();
                   if (isSending) return;
                   setIsSending(true);
+                  setFormError(null);
                   const web3Key =
                     (import.meta as unknown as { env?: Record<string, string> }).env
                       ?.VITE_WEB3FORMS_KEY || '2080376e-f548-4447-a509-b876b2ff85c6';
                   try {
+                    const formData = new FormData();
+                    formData.append('access_key', web3Key);
+                    formData.append('from_name', 'Ken Portfolio Contact');
+                    formData.append('name', contactForm.name);
+                    formData.append('email', contactForm.email);
+                    formData.append(
+                      'subject',
+                      contactForm.subject || 'رسالة جديدة من Ken Portfolio'
+                    );
+                    formData.append('message', contactForm.message);
+
                     const res = await fetch('https://api.web3forms.com/submit', {
                       method: 'POST',
-                      headers: {
-                        'Content-Type': 'application/json',
-                        Accept: 'application/json',
-                      },
-                      body: JSON.stringify({
-                        access_key: web3Key,
-                        from_name: 'Ken Portfolio Contact',
-                        name: contactForm.name,
-                        email: contactForm.email,
-                        subject: contactForm.subject || 'رسالة جديدة من Ken Portfolio',
-                        message: contactForm.message,
-                      }),
+                      body: formData,
                     });
                     const data = await res.json();
                     if (res.ok && data.success) {
@@ -2986,6 +2988,14 @@ export const AboutDrawer: React.FC<PersonalHomeProps> = ({ onGoToProjects }) => 
                       setTimeout(() => setFormSent(false), 4000);
                       return;
                     }
+                    setFormError(
+                      data?.message ||
+                        (isEn
+                          ? 'Could not send message. Please try WhatsApp or email.'
+                          : 'تعذر الإرسال حالياً، جرب واتساب أو البريد المباشر.')
+                    );
+                    setIsSending(false);
+                    return;
                   } catch {
                     // Fallback to mailto below if offline
                   }
@@ -3047,6 +3057,11 @@ export const AboutDrawer: React.FC<PersonalHomeProps> = ({ onGoToProjects }) => 
                     }
                     className="w-full p-5 sm:p-6 rounded-[22px] sm:rounded-[26px] bg-[#F6F7F5] focus:bg-white border border-black/[0.04] focus:border-[#EA6E6E] outline-none text-xs sm:text-sm font-medium text-[#18181B] placeholder:text-[#8E938C] resize-none transition-all"
                   />
+                  {formError && (
+                    <div className="text-xs font-bold text-[#DC2626] px-2">
+                      {formError}
+                    </div>
+                  )}
                 </div>
 
                 {/* Tall Coral-Pink Gradient Send Square Card (`00:17`) */}
