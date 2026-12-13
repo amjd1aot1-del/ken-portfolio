@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Alexandria', 'Plus Jakarta Sans', sans-serif;
+    --font-sans: 'Readex Pro', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  .font-serif-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+/* ============================================================
+   VIEW TRANSITIONS API COORDINATION
+   Ensures atomic DOM state handoff via `document.startViewTransition`
+   while letting `layoutId` (FLIP) animate live at 60fps without bitmap ghosting.
+============================================================ */
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation: none !important;
+  mix-blend-mode: normal !important;
+}
+
+::view-transition-old(root) {
+  display: none !important;
+}
+
+::view-transition-new(root) {
+  animation: none !important;
+}
+
+/* Zero-shift scroll container so opening Case Study never shifts layout by scrollbar width */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+@keyframes robin-marquee-rtl {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(50%, 0, 0);
+  }
+}
+
+.animate-robin-marquee {
+  display: flex;
+  width: max-content;
+  animation: robin-marquee-rtl 30s linear infinite;
+}
+
+/* Subtle clean scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(140, 122, 107, 0.5);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(140, 122, 107, 0.85);
+}
+
+/* Force smooth 60-120fps GPU layer promotion for interactive cards & drawers */
+.gpu-card-smooth {
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  perspective: 1200px;
+  will-change: transform, opacity;
+}
+
+[data-magnetic="card"] {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform-style: preserve-3d;
+}
+

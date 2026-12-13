@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="sageBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#DCEBD8"/>
+      <stop offset="55%" stop-color="#E7F2E4"/>
+      <stop offset="100%" stop-color="#F4F9F2"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="50%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#FCE3E1"/>
+      <stop offset="50%" stop-color="#F9C5C5"/>
+      <stop offset="100%" stop-color="#EE9494"/>
+    </radialGradient>
+    <filter id="cardShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="20" stdDeviation="22" flood-color="#18181B" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="1280" height="720" fill="url(#sageBg)"/>
+  <circle cx="640" cy="640" r="340" fill="url(#sun)"/>
+  <!-- Clouds -->
+  <ellipse cx="260" cy="670" rx="280" ry="120" fill="#FFFFFF" opacity="0.95"/>
+  <ellipse cx="640" cy="700" rx="360" ry="110" fill="#FFFFFF"/>
+  <ellipse cx="1020" cy="670" rx="280" ry="120" fill="#FFFFFF" opacity="0.95"/>
+
+  <!-- Top Nav Pill -->
+  <rect x="420" y="36" width="440" height="44" rx="22" fill="#FFFFFF" opacity="0.88"/>
+  <text x="640" y="64" text-anchor="middle" fill="#18181B" font-family="system-ui, sans-serif" font-size="15" font-weight="800">Amjad Alturki · Ken</text>
+
+  <!-- Hero Title -->
+  <text x="640" y="170" text-anchor="middle" fill="#18181B" font-family="system-ui, sans-serif" font-size="46" font-weight="900">KEN PORTFOLIO</text>
+  <text x="640" y="210" text-anchor="middle" fill="#35593E" font-family="system-ui, sans-serif" font-size="20" font-weight="700">Software Developer · UI/UX · Cybersecurity</text>
+
+  <!-- Tilted Showcase Cards -->
+  <g transform="translate(260, 270) rotate(-6)" filter="url(#cardShadow)">
+    <rect width="230" height="290" rx="24" fill="#1F2430"/>
+    <text x="24" y="54" fill="#FF5A5F" font-family="system-ui, sans-serif" font-size="24" font-weight="800">01 · DEEN</text>
+    <rect x="24" y="80" width="182" height="130" rx="14" fill="#2D3343"/>
+    <text x="24" y="250" fill="#E2E8F0" font-family="system-ui, sans-serif" font-size="14" font-weight="600">Digital Debt &amp; Security</text>
+  </g>
+  <g transform="translate(525, 250)" filter="url(#cardShadow)">
+    <rect width="230" height="310" rx="24" fill="#18181B"/>
+    <text x="24" y="54" fill="#E9ED69" font-family="system-ui, sans-serif" font-size="24" font-weight="800">02 · COCOON</text>
+    <rect x="24" y="80" width="182" height="145" rx="14" fill="#27272A"/>
+    <text x="24" y="268" fill="#FAFAFA" font-family="system-ui, sans-serif" font-size="14" font-weight="600">Colcon Call Center AI</text>
+  </g>
+  <g transform="translate(790, 270) rotate(6)" filter="url(#cardShadow)">
+    <rect width="230" height="290" rx="24" fill="#345463"/>
+    <text x="24" y="54" fill="#AED9EA" font-family="system-ui, sans-serif" font-size="24" font-weight="800">03 · PUNA+</text>
+    <rect x="24" y="80" width="182" height="130" rx="14" fill="#27424F"/>
+    <text x="24" y="250" fill="#D6EBF3" font-family="system-ui, sans-serif" font-size="14" font-weight="600">University LMS Platform</text>
+  </g>
+</svg>

@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Amjad Mohammed Alturki (Ken) — Resume / CV</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <style>
+      :root {
+        --ink: #18181b;
+        --muted: #52525b;
+        --accent: #ea6e6e;
+        --border: #e4e4e7;
+        --bg: #f4f4f5;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        padding: 32px 16px;
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        color: var(--ink);
+        background: var(--bg);
+        line-height: 1.55;
+      }
+      .toolbar {
+        max-width: 860px;
+        margin: 0 auto 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 18px;
+        border-radius: 999px;
+        border: none;
+        background: var(--ink);
+        color: #fff;
+        font-weight: 700;
+        font-size: 13px;
+        cursor: pointer;
+        text-decoration: none;
+      }
+      .btn:hover { background: var(--accent); }
+      .btn-outline {
+        background: #fff;
+        color: var(--ink);
+        border: 1px solid var(--border);
+      }
+      .btn-outline:hover { background: #fafafa; color: var(--ink); }
+      .page {
+        max-width: 860px;
+        margin: 0 auto;
+        background: #fff;
+        padding: 44px 48px;
+        border-radius: 16px;
+        box-shadow: 0 12px 35px rgba(0, 0, 0, 0.06);
+      }
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 20px;
+        border-bottom: 2px solid var(--ink);
+        padding-bottom: 20px;
+        margin-bottom: 24px;
+      }
+      h1 {
+        margin: 0;
+        font-size: 28px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+      .subtitle {
+        margin: 4px 0 0;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--accent);
+      }
+      .contact {
+        text-align: right;
+        font-size: 12.5px;
+        color: var(--muted);
+      }
+      .contact a { color: var(--ink); text-decoration: none; font-weight: 600; }
+      section { margin-bottom: 22px; }
+      h2 {
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--muted);
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 6px;
+        margin: 0 0 12px;
+      }
+      .item { margin-bottom: 14px; }
+      .item-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+      }
+      .item-title { font-weight: 700; font-size: 15px; }
+      .item-date { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+      .item-sub { font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+      ul { margin: 4px 0 0; padding-left: 18px; font-size: 13.5px; color: #27272a; }
+      li { margin-bottom: 3px; }
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px 24px;
+      }
+      .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+      .tag {
+        padding: 4px 10px;
+        border-radius: 6px;
+        background: #f4f4f5;
+        font-size: 12px;
+        font-weight: 600;
+      }
+      @media print {
+        body { background: #fff; padding: 0; }
+        .toolbar { display: none; }
+        .page { box-shadow: none; padding: 0; border-radius: 0; }
+      }
+      @media (max-width: 640px) {
+        .page { padding: 24px 20px; }
+        header { flex-direction: column; }
+        .contact { text-align: left; }
+        .grid-2 { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="toolbar">
+      <a href="/" class="btn btn-outline">← Back to Portfolio</a>
+      <button onclick="window.print()" class="btn">Print / Save as PDF</button>
+    </div>
+
+    <main class="page">
+      <header>
+        <div>
+          <h1>Amjad Mohammed Yahya Alturki (Ken)</h1>
+          <p class="subtitle">Software Developer · UI/UX Designer · Systems Analyst · Cybersecurity Student</p>
+        </div>
+        <div class="contact">
+          <div>Sana'a, Yemen (Remote Worldwide)</div>
+          <div><a href="tel:+967730015764">+967 730 015 764</a></div>
+          <div><a href="mailto:amjd1aot1@gmail.com">amjd1aot1@gmail.com</a></div>
+          <div>
+            <a href="https://github.com/amjd1aot1-del" target="_blank">GitHub</a> ·
+            <a href="https://www.linkedin.com/in/%D8%A7%D9%85%D8%AC%D8%AF-%D8%A7%D9%84%D8%AA%D8%B1%D9%83%D9%8A-252781419" target="_blank">LinkedIn</a> ·
+            <a href="https://instagram.com/ier7.t" target="_blank">@ier7.t</a>
+          </div>
+        </div>
+      </header>
+
+      <section>
+        <h2>Summary</h2>
+        <p style="margin:0; font-size:13.5px; color:#27272a;">
+          Software developer, UI/UX designer, and Level 3 Cybersecurity student with 3 years of practical and academic experience. Co-founder and backend/system developer at Colcon, building enterprise call-center and AI automation systems, alongside 8 real-world projects spanning fintech security, e-learning LMS platforms, academic archiving, POS systems, and interactive web experiences.
+        </p>
+      </section>
+
+      <section>
+        <h2>Experience</h2>
+        <div class="item">
+          <div class="item-head">
+            <span class="item-title">Co-Founder &amp; System Developer — Colcon (كولكون)</span>
+            <span class="item-date">July 2026 – Present</span>
+          </div>
+          <div class="item-sub">Partnership with Anas Alturki · Call Center &amp; Specialized Systems</div>
+          <ul>
+            <li>Architected and developed <strong>Cocoon</strong>, a full call-center and customer service management system with AI auto-response capabilities.</li>
+            <li>Built the backend processing engine and prepared the platform to 70% market readiness.</li>
+          </ul>
+        </div>
+        <div class="item">
+          <div class="item-head">
+            <span class="item-title">Marketing &amp; Technical Support — Mazaya Systems (مزايا للأنظمة)</span>
+            <span class="item-date">2023 – Present</span>
+          </div>
+          <div class="item-sub">Accounting Systems · Client Acquisition &amp; Support</div>
+          <ul>
+            <li>Onboarded new commercial clients and delivered ongoing technical support for the accounting software suite.</li>
+            <li>Gained hands-on exposure to production accounting codebases and system workflows.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <h2>Selected Projects</h2>
+        <div class="grid-2">
+          <div class="item">
+            <div class="item-title">Cocoon (Colcon)</div>
+            <div class="item-sub">Call Center &amp; AI Auto-Response System (70% Market Ready)</div>
+          </div>
+          <div class="item">
+            <div class="item-title">Deen (دَين)</div>
+            <div class="item-sub">Offline-first debt management app with digital signature verification</div>
+          </div>
+          <div class="item">
+            <div class="item-title">Puna+</div>
+            <div class="item-sub">University-grade LMS platform with custom UI/UX and modular extensions</div>
+          </div>
+          <div class="item">
+            <div class="item-title">Sijil (سِجل)</div>
+            <div class="item-sub">National Graduation Projects Archive supporting multi-institution workflows</div>
+          </div>
+          <div class="item">
+            <div class="item-title">StudentHub AI</div>
+            <div class="item-sub">Student task &amp; study platform powered by Gemini AI assistant</div>
+          </div>
+          <div class="item">
+            <div class="item-title">KINGDOMS</div>
+            <div class="item-sub">Medieval kingdom strategy &amp; economy simulation game</div>
+          </div>
+          <div class="item">
+            <div class="item-title">Nuqta (نُقطة)</div>
+            <div class="item-sub">Point-of-Sale (POS), inventory, and invoicing management system</div>
+          </div>
+          <div class="item">
+            <div class="item-title">Ken Portfolio</div>
+            <div class="item-sub">Cinematic interactive portfolio built with React 19, Motion &amp; TypeScript</div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Education &amp; Technical Skills</h2>
+        <div class="item">
+          <div class="item-head">
+            <span class="item-title">B.Sc. in Cybersecurity &amp; Information Security (Level 3)</span>
+            <span class="item-date">Ongoing</span>
+          </div>
+        </div>
+        <div class="tags">
+          <span class="tag">React &amp; Next.js</span>
+          <span class="tag">TypeScript</span>
+          <span class="tag">Tailwind CSS</span>
+          <span class="tag">Motion Physics</span>
+          <span class="tag">UI/UX Design</span>
+          <span class="tag">Systems Analysis</span>
+          <span class="tag">Cybersecurity Basics</span>
+          <span class="tag">Node &amp; Cloud APIs</span>
+          <span class="tag">Web Performance</span>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
