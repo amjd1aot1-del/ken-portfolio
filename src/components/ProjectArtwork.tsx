@@ -153,7 +153,7 @@ export const ProjectArtwork: React.FC<ProjectArtworkProps> = React.memo(({
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/20 to-transparent" />
         <div className="relative z-10 w-full h-full flex items-end justify-between p-3 text-white">
-          <span className="font-serif-display font-bold text-sm">
+          <span dir="auto" className="font-serif-display font-bold text-sm">
             {project.title}
           </span>
           <span className="text-[10px] font-bold tracking-wider uppercase px-2 py-0.5 rounded-full bg-white/20 backdrop-blur-xs">

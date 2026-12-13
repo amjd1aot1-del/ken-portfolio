@@ -495,13 +495,13 @@ const KeyframeCounter: React.FC<{
 
   return (
     <span className={`inline-flex items-baseline overflow-hidden ${className}`}>
-      <AnimatePresence mode="popLayout">
+      <AnimatePresence mode="wait">
         <motion.span
           key={currentVal}
-          initial={{ y: 28, opacity: 0 }}
+          initial={{ y: 20, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
-          exit={{ y: -28, opacity: 0 }}
-          transition={{ duration: 0.38, ease: EASE_OUT_SETTLE }}
+          exit={{ y: -20, opacity: 0 }}
+          transition={{ duration: 0.22, ease: EASE_OUT_SETTLE }}
           className="inline-block"
         >
           {currentVal}
@@ -2563,6 +2563,7 @@ export const AboutDrawer: React.FC<PersonalHomeProps> = ({ onGoToProjects }) => 
                                   {proj.client}
                                 </div>
                                 <h4
+                                  dir="auto"
                                   className={`font-serif-display text-sm sm:text-xl font-extrabold leading-snug transition-colors duration-300 ${cardStyles.text}`}
                                 >
                                   {proj.title}

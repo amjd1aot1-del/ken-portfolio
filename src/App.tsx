@@ -1471,7 +1471,12 @@ export default function App() {
                               },
                               color: { duration: 0.85, ease: ROBIN_EASE },
                             }}
-                            className="absolute right-0 left-0 sm:left-auto text-center sm:text-right font-serif-display text-[44px] sm:text-8xl md:text-[106px] font-extrabold leading-none tracking-tight whitespace-nowrap transform-gpu will-change-[transform,opacity]"
+                            dir="auto"
+                            className={`absolute right-0 left-0 sm:left-auto sm:max-w-[42vw] lg:max-w-[460px] text-center sm:text-right font-serif-display font-extrabold leading-[1.06] tracking-tight transform-gpu will-change-[transform,opacity] ${
+                              activeProject.title.length > 7
+                                ? 'text-[34px] sm:text-5xl md:text-[58px] lg:text-[66px]'
+                                : 'text-[44px] sm:text-7xl md:text-[96px]'
+                            }`}
                           >
                             {activeProject.title}
                           </motion.h1>
@@ -1969,7 +1974,7 @@ export default function App() {
 
                                           <div className="flex items-center justify-between px-2 py-1.5">
                                             <span className="text-xs font-bold opacity-85">
-                                              {activeProject.title}
+                                              <span dir="auto">{activeProject.title}</span>
                                             </span>
                                             <span
                                               style={{
