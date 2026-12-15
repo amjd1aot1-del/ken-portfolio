@@ -24,6 +24,7 @@ import {
   HeroRocketProps as SharedHeroRocketProps,
   HeroCloudsProps as SharedHeroCloudsProps,
 } from './components/HeroRocket';
+import { Analytics } from '@vercel/analytics/react';
 
 export type HeroRocketProps = SharedHeroRocketProps;
 export type HeroCloudsProps = SharedHeroCloudsProps;
@@ -2297,6 +2298,7 @@ export default function App() {
           </motion.div>
         )}
       </AnimatePresence>
+      <Analytics />
     </div>
   );
 }
